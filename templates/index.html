@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Resume Analyzer</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    width:500px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+textarea{
+    width:100%;
+}
+
+button{
+    background:#4facfe;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin-top:10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0077ff;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#f3f3f3;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Resume Analyzer</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Upload Resume (PDF)</label><br>
+<input type="file" name="resume" required>
+
+<br><br>
+
+<label>Job Description</label><br>
+<textarea name="jobdesc" rows="6" required></textarea>
+
+<br>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+{% if score is not none %}
+
+<div class="result">
+
+<h2>Resume Match Score: {{score}}%</h2>
+
+<h3>Detected Skills</h3>
+
+<ul>
+{% for skill in skills %}
+<li>{{skill}}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
